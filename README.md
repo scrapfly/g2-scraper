@@ -9,7 +9,7 @@
 
 Use `scrape_alternatives` to find competing products. For individual reviews, pass the reviews page URL to `scrape_reviews`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md)
 
 ## Choose a function
 
@@ -33,6 +33,84 @@ poetry run python run.py scrape_alternatives '{"product": "PRODUCT"}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_alternatives`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": {"type": "string"},
+      "link": {"type": "string"},
+      "ranking": {"type": "integer"},
+      "numberOfReviews": {"type": "integer"},
+      "rate": {"type": "number"},
+      "description": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_reviews</code> · author, review</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "author": {
+        "type": "object",
+        "properties": {
+          "authorName": {"type": ["string", "null"]},
+          "authorProfile": {"type": ["string", "null"]},
+          "authorPosition": {"type": ["string", "null"]}
+        }
+      },
+      "review": {
+        "type": "object",
+        "properties": {
+          "reviewData": {"type": "string"},
+          "reviewRate": {"type": ["number", "null"]},
+          "reviewTitle": {"type": ["string", "null"]},
+          "reviewLikes": {"type": "string"},
+          "reviewDilikes": {"type": "string"}
+        }
+      }
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_search</code> · name, link, image, rate</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": {"type": "string"},
+      "link": {"type": ["string", "null"]},
+      "image": {"type": ["string", "null"]},
+      "rate": {"type": ["number", "null"]},
+      "reviewsNumber": {"type": ["integer", "null"]}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
